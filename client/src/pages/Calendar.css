@@ -1,0 +1,269 @@
+/* Month calendar. Uses the same theme variables as the rest of the app. */
+
+.cal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cal-title {
+  margin: 0;
+}
+
+.cal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.cal-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-weekday {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+}
+
+.cal-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 104px;
+  padding: 8px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.cal-day:hover {
+  background: var(--color-bg-hover);
+}
+
+.cal-day:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.cal-day-other-month {
+  color: var(--color-text-muted);
+  background: var(--color-bg-tertiary);
+}
+
+.cal-day-today .cal-day-number {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.cal-day-selected {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.cal-day-number {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cal-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Names inside a day cell */
+
+.cal-names {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+}
+
+.cal-name {
+  display: block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal-name-approved {
+  background: var(--color-success-light);
+  color: var(--color-success-text);
+}
+
+.cal-name-pending {
+  background: var(--color-warning-light);
+  color: var(--color-warning-text);
+  border: 1px dashed var(--color-warning-text);
+}
+
+.cal-more {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+/* Counts are only for phones */
+.cal-counts {
+  display: none;
+}
+
+.cal-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cal-count-approved {
+  background: var(--color-success-light);
+  color: var(--color-success-text);
+}
+
+.cal-count-pending {
+  background: var(--color-warning-light);
+  color: var(--color-warning-text);
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+/* Selected-day list */
+
+.cal-day-item {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.cal-day-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cal-day-item-info small {
+  color: var(--color-text-tertiary);
+}
+
+/* Phones: smaller cells, same information */
+
+@media (max-width: 640px) {
+  .cal-names {
+    display: none;
+  }
+
+  .cal-counts {
+    display: flex;
+  }
+
+  .cal-grid {
+    gap: 2px;
+  }
+
+  .cal-day {
+    min-height: 52px;
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .cal-day-item {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* Hover popup listing everyone out that day */
+
+.cal-popup {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+  max-width: 320px;
+  margin-top: 4px;
+  padding: 12px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-hover);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  cursor: default;
+}
+
+.cal-popup-left {
+  left: auto;
+  right: 0;
+}
+
+.cal-day:hover .cal-popup,
+.cal-day:focus-visible .cal-popup {
+  display: flex;
+}
+
+.cal-popup-title {
+  font-size: 13px;
+}
+
+.cal-popup-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cal-popup-status {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Phones have no hover: the list under the calendar is used instead */
+@media (max-width: 640px) {
+  .cal-popup {
+    display: none !important;
+  }
+}

@@ -1,0 +1,20 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Personal project documentation (architecture, API guide, interview notes, problems & solutions)
+project-info/
+client/theme.md
+*.notes.md
+
+# AI tool config/memory files, never publish
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursor/
+.cursorrules

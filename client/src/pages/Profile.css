@@ -1,0 +1,47 @@
+/* Profile page. Uses theme variables so it follows light and dark mode. */
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+}
+
+.profile-name {
+  margin: 0;
+}
+
+.profile-list {
+  margin: 0 0 20px;
+}
+
+.profile-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.profile-row dt {
+  color: var(--color-text-tertiary);
+}
+
+.profile-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-transform: capitalize;
+  word-break: break-all;
+}
+
+/* Email should keep its own case */
+.profile-row:first-child dd {
+  text-transform: none;
+}

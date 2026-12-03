@@ -21,3 +21,17 @@ services:
         generateValue: true
       - key: COOKIE_SECURE
         value: "true"
+
+  - type: web
+    name: leave-tracker-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm install --include=dev && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

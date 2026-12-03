@@ -87,6 +87,10 @@
   --sidebar-collapsed-width: 80px;
   --topbar-height: 72px;
   --page-max-width: 1400px;
+
+  /* Layering: the sidebar must sit above the mobile backdrop (backdrop = z-sidebar - 1) */
+  --z-sticky: 100;
+  --z-sidebar: 1000;
 }
 
 
